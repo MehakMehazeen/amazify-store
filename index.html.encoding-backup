@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Demo Store | SmartCart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="topbar">
+
+        <a class="logo" href="#">amazon<span>.demo</span></a>
+
+        <div class="delivery">
+            Deliver to<br><strong>India</strong>
+        </div>
+
+        <div class="search">
+            <select id="categorySelect">
+                <option value="all">All</option>
+                <option value="men">Men</option>
+                <option value="women">Women</option>
+            </select>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search Amazon demo products">
+
+            <button id="searchButton">Search</button>
+        </div>
+
+        <button class="account" id="loginButton" type="button">
+            Hello, Guest<br><strong id="accountLabel">Sign in / Account</strong>
+        </button>
+
+        <button class="cart" id="cartShortcut" type="button">
+            ðŸ›’ Cart <strong id="cartCount">0</strong>
+        </button>
+
+    </div>
+
+    <nav>
+        <button data-filter="all">All</button>
+        <button data-filter="men">Men</button>
+        <button data-filter="women">Women</button>
+        <a href="#todaysDeals">Today's Deals</a>
+        <a href="#bestSellers">Best Sellers</a>
+        <a href="#customerService">Customer Service</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p>SMARTCART AMAZON DEMO STORE</p>
+        <h1>Discover Products You Love</h1>
+        <p>Explore fashion and compare prices with SmartCart.</p>
+        <a class="shop-button" href="#products">Shop Now</a>
+    </div>
+</section>
+
+<main>
+
+    <section class="welcome">
+        <h2>Shop by Category</h2>
+
+        <div class="categories">
+            <button class="category-card" data-filter="men">
+                <span>ðŸ‘”</span>
+                <strong>Men's Fashion</strong>
+            </button>
+
+            <button class="category-card" data-filter="women">
+                <span>ðŸ‘—</span>
+                <strong>Women's Fashion</strong>
+            </button>
+
+            <button class="category-card" data-filter="all">
+                <span>ðŸ›</span>
+                <strong>All Products</strong>
+            </button>
+        </div>
+    </section>
+
+    <section id="todaysDeals" class="special-section">
+        <div class="special-heading">
+            <div>
+                <span class="section-tag">LIMITED TIME OFFERS</span>
+                <h2>ðŸ”¥ Today's Deals</h2>
+                <p>Explore selected products at attractive demo prices.</p>
+            </div>
+            <a href="#products" class="section-link">Shop Deals &#8594;</a>
+        </div>
+        <div class="product-grid" id="dealsGrid"></div>
+    </section>
+
+    <section id="bestSellers" class="special-section">
+        <div class="special-heading">
+            <div>
+                <span class="section-tag">CUSTOMER FAVOURITES</span>
+                <h2>ðŸ† Best Sellers</h2>
+                <p>Explore popular products in our demo collection.</p>
+            </div>
+            <a href="#products" class="section-link">View All &#8594;</a>
+        </div>
+        <div class="product-grid" id="bestSellersGrid"></div>
+    </section>
+
+    <section id="products">
+        <div class="section-heading">
+            <h2>Featured Products</h2>
+            <span id="resultCount"></span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="cart-section" id="shoppingCart">
+
+    <div class="cart-heading">
+        <div>
+            <h2>ðŸ›’ Your Shopping Cart</h2>
+            <p class="cart-subtitle">Review your selected products before checkout.</p>
+        </div>
+        <span class="cart-demo-label">DEMO STORE</span>
+    </div>
+
+    <div class="cart-layout">
+
+        <div class="cart-products-panel">
+            <div class="cart-products-heading">
+                <h3>Shopping Items</h3>
+                <span id="cartItemCount">0 items</span>
+            </div>
+
+            <div id="cartItems">Your cart is empty.</div>
+
+            <div class="cart-bottom-actions">
+                <button type="button" id="continueShoppingButton">
+                    â† Continue Shopping
+                </button>
+
+                <button type="button" id="clearCartButton">
+                    Clear Cart
+                </button>
+            </div>
+        </div>
+
+        <aside class="cart-summary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-line">
+                <span>Items Subtotal</span>
+                <strong>â‚¹<span id="cartSubtotal">0</span></strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery Charges</span>
+                <strong class="free-delivery">FREE</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Discount</span>
+                <strong>â‚¹0</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+                <span>Grand Total</span>
+                <strong>â‚¹<span id="cartTotal">0</span></strong>
+            </div>
+
+            <button id="checkoutButton" class="checkout">
+                Proceed to Checkout
+            </button>
+
+            <p class="cart-security-note">
+                ðŸ”’ Secure demo checkout
+            </p>
+        </aside>
+
+    </div>
+</section>
+
+    <section id="checkoutPage" class="checkout-page" hidden>
+
+    <div class="checkout-page-heading">
+        <div>
+            <h2>Secure Demo Checkout</h2>
+            <p>Complete your delivery information and review your order.</p>
+        </div>
+        <span class="checkout-demo-badge">DEMO CHECKOUT</span>
+    </div>
+
+    <div class="checkout-page-layout">
+
+        <div class="checkout-form-panel">
+
+            <form id="checkoutForm">
+
+                <div class="checkout-form-section">
+                    <h3>1. Customer Information</h3>
+
+                    <div class="checkout-field">
+                        <label for="checkoutName">Full Name</label>
+                        <input id="checkoutName" name="customerName"
+                               type="text" placeholder="Enter your full name"
+                               required minlength="2">
+                    </div>
+
+                    <div class="checkout-two-columns">
+                        <div class="checkout-field">
+                            <label for="checkoutEmail">Email Address</label>
+                            <input id="checkoutEmail" name="customerEmail"
+                                   type="email" placeholder="Enter email"
+                                   required>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="checkoutPhone">Mobile Number</label>
+                            <input id="checkoutPhone" name="customerPhone"
+                                   type="tel" placeholder="10-digit mobile number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-form-section">
+                    <h3>2. Delivery Address</h3>
+
+                    <div class="checkout-field">
+                        <label for="checkoutAddress">House / Street Address</label>
+                        <textarea id="checkoutAddress" name="address"
+                                  rows="3" placeholder="Enter your full delivery address"
+                                  required></textarea>
+                    </div>
+
+                    <div class="checkout-two-columns">
+                        <div class="checkout-field">
+                            <label for="checkoutCity">City</label>
+                            <input id="checkoutCity" name="city"
+                                   type="text" required>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="checkoutState">State</label>
+                            <input id="checkoutState" name="state"
+                                   type="text" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="checkoutPincode">PIN Code</label>
+                        <input id="checkoutPincode" name="pincode"
+                               type="text" pattern="[0-9]{6}"
+                               maxlength="6" placeholder="6-digit PIN code"
+                               required>
+                    </div>
+                </div>
+
+                <div class="checkout-form-section">
+                    <h3>3. Payment Method</h3>
+
+                    <div class="payment-options">
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="Cash on Delivery" checked>
+                            <span>
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when your order arrives</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="UPI Demo">
+                            <span>
+                                <strong>UPI Demo</strong>
+                                <small>Demo selection only; no payment</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="Card Demo">
+                            <span>
+                                <strong>Card Demo</strong>
+                                <small>No card information is requested</small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <p class="checkout-demo-note">
+                        This is an educational demo. No real payment is collected.
+                    </p>
+                </div>
+
+                <button type="submit" class="place-order-button">
+                    Place Demo Order
+                </button>
+
+                <button type="button" id="backToCartButton"
+                        class="back-to-cart-button">
+                    Back to Shopping Cart
+                </button>
+
+            </form>
+
+            <div id="checkoutConfirmation"
+                 class="checkout-confirmation" hidden
+                 role="status" aria-live="polite">
+            </div>
+
+        </div>
+
+        <aside class="checkout-order-panel">
+            <h3>Your Order Summary</h3>
+
+            <div id="checkoutOrderItems"></div>
+
+            <div class="checkout-summary-line">
+                <span>Items</span>
+                <strong id="checkoutItemsCount">0</strong>
+            </div>
+
+            <div class="checkout-summary-line">
+                <span>Subtotal</span>
+                <strong>&#8377;<span id="checkoutSubtotal">0</span></strong>
+            </div>
+
+            <div class="checkout-summary-line">
+                <span>Delivery</span>
+                <strong class="free-delivery">FREE</strong>
+            </div>
+
+            <div class="checkout-grand-total">
+                <span>Grand Total</span>
+                <strong>&#8377;<span id="checkoutGrandTotal">0</span></strong>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+<section id="customerService" class="service-section">
+        <h2>ðŸ’¬ Customer Service</h2>
+        <p class="service-intro">
+            Need help with our SmartCart demo store? Explore the support options below.
+        </p>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <span>ðŸ“¦</span>
+                <h3>Orders and Shopping</h3>
+                <p>View and manage your demo shopping cart.</p>
+                <a href="#shoppingCart">View Cart</a>
+            </div>
+
+            <div class="service-card">
+                <span>ðŸ›</span>
+                <h3>Account Help</h3>
+                <p>Open the demo account login window.</p>
+                <button type="button" id="serviceLoginButton">Sign In</button>
+            </div>
+
+            <div class="service-card">
+                <span>ðŸ›</span>
+                <h3>Contact Support</h3>
+                <p>For shopping, order and product enquiries, contact our demo support team.</p>
+                <div class="support-details">
+                    <p><strong>Email:</strong> support@smartcart-demo.com</p>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Hours:</strong> Mon-Sat, 9 AM-6 PM</p>
+                </div>
+                <a href="mailto:support@smartcart-demo.com">Email Support</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer id="footer">
+    <p><strong>SmartCart | Amazon Demo Store</strong></p>
+    <p>This is an independent educational demonstration project.
+       It is not affiliated with Amazon.</p>
+    <p>All product ratings and prices are sample demonstration data.</p>
+    <p>Ã‚Â© 2026 SmartCart</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+    <div class="login-modal">
+
+        <button class="modal-close" id="closeLogin" type="button">Ãƒâ€”</button>
+
+        <div class="login-logo">amazon<span>.demo</span></div>
+
+        <h2>Sign in to SmartCart</h2>
+        <p class="login-description">Enter your details for this demo session.</p>
+
+        <form id="loginForm">
+
+            <label for="loginName">Your Name</label>
+            <input type="text" id="loginName"
+                   placeholder="Enter your name" required>
+
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter a demo password" required minlength="4">
+
+            <button type="submit" class="login-submit">Continue</button>
+
+        </form>
+
+        <p class="login-note">
+            Demo login only. This does not create a secure account or store credentials.
+        </p>
+
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
+
+
+
